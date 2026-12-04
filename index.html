@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Coffee Spot by Chefe | Café e Pastelaria em Parede</title>
+  <meta name="description" content="Coffee Spot by Chefe: café e pastelaria em Parede. Café muito aromático, pastel de nata e produtos caseiros num ambiente familiar. 5.0 ★ no Google. 1–5 € por pessoa.">
+  <meta name="theme-color" content="#0b0806">
+  <!-- TODO: replace with your final URL if you use a custom domain -->
+  <link rel="canonical" href="https://vyrz9pzbkb-ship-it.github.io/Coffee-spot/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Coffee Spot by Chefe">
+  <meta property="og:title" content="Coffee Spot by Chefe | Café e Pastelaria em Parede">
+  <meta property="og:description" content="Café muito aromático, pastel de nata e produtos caseiros num ambiente familiar em Parede. 5.0 ★ no Google.">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:locale:alternate" content="en_GB">
+  <!-- TODO: og:url / og:image must be absolute URLs: update if the site URL changes -->
+  <meta property="og:url" content="https://vyrz9pzbkb-ship-it.github.io/Coffee-spot/">
+  <meta property="og:image" content="https://vyrz9pzbkb-ship-it.github.io/Coffee-spot/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Coffee Spot by Chefe: O Seu Café em Parede">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Structured data: real business facts only -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Coffee Spot by Chefe",
+    "description": "Café e pastelaria em Parede: café aromático, pastel de nata e produtos caseiros.",
+    "url": "https://vyrz9pzbkb-ship-it.github.io/Coffee-spot/",
+    "image": "https://vyrz9pzbkb-ship-it.github.io/Coffee-spot/assets/og-image.jpg",
+    "priceRange": "1–5 €",
+    "servesCuisine": ["Café", "Pastelaria", "Portuguese"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Professor Henrique Barrilaro Ruas n.º 118, Loja B",
+      "addressLocality": "Parede",
+      "postalCode": "2775-390",
+      "addressRegion": "Lisboa",
+      "addressCountry": "PT"
+    },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Coffee%20Spot%20by%20Chefe%2C%20Rua%20Professor%20Henrique%20Barrilaro%20Ruas%20118%2C%202775-390%20Parede",
+    "sameAs": [
+      "https://www.facebook.com/p/Coffee-Spot-by-Chefe-61571815149404/",
+      "https://www.tripadvisor.pt/Restaurant_Review-g1426241-d32969044-Reviews-Coffee_Spot_By_Chefe-Parede_Lisbon_District_Central_Portugal.html"
+    ],
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "Parking", "value": true }
+    ]
+  }
+  </script>
+  <!-- TODO: once full hours are known, add "openingHoursSpecification" to the JSON-LD above (see README). -->
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <noscript><style>.loader{display:none!important}html.is-loading{overflow:auto}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Saltar para o conteúdo</a>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" role="dialog" aria-modal="true" aria-labelledby="loader-title">
+    <div class="loader__fill" aria-hidden="true">
+      <svg class="loader__wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 C150 0 300 60 450 30 S750 0 900 30 S1050 60 1200 30 V60 H0Z"/></svg>
+    </div>
+    <div class="loader__steam" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+    <div class="loader__lang lang-switch" role="group" data-i18n-attr="aria-label:lang.switch" aria-label="Mudar idioma">
+      <button type="button" data-lang-btn="pt" aria-pressed="true">PT</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+
+    <div class="loader__inner">
+      <p class="loader__kicker" data-i18n="loader.kicker">Parede · Portugal</p>
+      <p class="loader__title" id="loader-title">Coffee Spot <em>by Chefe</em></p>
+      <div class="loader__stage">
+        <button type="button" class="btn btn--ring loader__btn" id="loader-btn">
+          <span class="btn__label" data-i18n="loader.btn">Tirar o Café</span>
+        </button>
+        <div class="loader__progress" aria-live="polite">
+          <span class="loader__pct"><span id="loader-pct">0</span>%</span>
+          <span class="loader__text" data-i18n="loader.preparing">A preparar o seu café...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <a class="header__logo" href="#inicio" aria-label="Coffee Spot by Chefe: início">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 12h17v6a8 8 0 0 1-8 8h-1a8 8 0 0 1-8-8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M23 14h2a3 3 0 0 1 0 6h-2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 4c-1 1.5 1 2.5 0 4M15 3c-1 1.5 1 2.5 0 4M19 4c-1 1.5 1 2.5 0 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span>Coffee Spot <em>by Chefe</em></span>
+    </a>
+    <div class="header__right">
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.switch" aria-label="Mudar idioma">
+        <button type="button" data-lang-btn="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav-overlay" data-i18n-attr="aria-label:menu.open" aria-label="Abrir menu">
+        <span class="burger__label" data-i18n="menu.label">Menu</span>
+        <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ FULLSCREEN NAV ============ -->
+  <nav class="nav-overlay" id="nav-overlay" aria-label="Principal" hidden>
+    <ol class="nav-overlay__list">
+      <li><a href="#inicio"><span class="nav-overlay__n">01</span><span data-i18n="nav.inicio">Início</span></a></li>
+      <li><a href="#aroma"><span class="nav-overlay__n">02</span><span data-i18n="nav.aroma">Aroma</span></a></li>
+      <li><a href="#pastelaria"><span class="nav-overlay__n">03</span><span data-i18n="nav.pastelaria">Pastelaria</span></a></li>
+      <li><a href="#numeros"><span class="nav-overlay__n">04</span><span data-i18n="nav.numeros">Números</span></a></li>
+      <li><a href="#menu"><span class="nav-overlay__n">05</span><span data-i18n="nav.menu">Menu</span></a></li>
+      <li><a href="#visitar"><span class="nav-overlay__n">06</span><span data-i18n="nav.visitar">Visitar</span></a></li>
+    </ol>
+    <div class="nav-overlay__foot">
+      <p>Rua Professor Henrique Barrilaro Ruas n.º 118, Loja B<br>2775-390 Parede</p>
+      <p><a href="https://www.facebook.com/p/Coffee-Spot-by-Chefe-61571815149404/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tripadvisor.pt/Restaurant_Review-g1426241-d32969044-Reviews-Coffee_Spot_By_Chefe-Parede_Lisbon_District_Central_Portugal.html" target="_blank" rel="noopener">Tripadvisor</a></p>
+    </div>
+  </nav>
+
+  <!-- ============ 3D CANVAS (decorative) ============ -->
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="stage__glow"></div>
+    <canvas id="scene"></canvas>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="kicker hero__kicker" data-i18n="hero.kicker">Coffee Spot by Chefe</p>
+        <h1 class="display hero__title" id="hero-title" data-i18n="hero.title">O Seu Café<br><em>em Parede</em></h1>
+        <p class="lead hero__sub" data-i18n="hero.sub">Café muito aromático, pastel de nata e coisas feitas em casa, num cantinho tranquilo e familiar.</p>
+        <div class="hero__meta">
+          <span class="pill">★ 5.0 Google</span>
+          <span class="pill" data-i18n="price.perPerson">1–5 € por pessoa</span>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#aroma">
+        <span data-i18n="hero.scroll">Scroll para começar</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- STORY -->
+    <div class="story" id="story">
+      <section class="chapter chapter--right" id="aroma" aria-labelledby="aroma-title">
+        <div class="container chapter__inner">
+          <div class="chapter__text">
+            <p class="kicker reveal" data-i18n="aroma.num">01 / O Aroma</p>
+            <h2 class="display reveal" id="aroma-title" data-i18n="aroma.title">Sente-se<br>antes de se <em>provar</em>.</h2>
+            <p class="lead reveal" data-i18n="aroma.text">É o que mais se ouve de quem nos visita: o aroma. Um café intenso e muito aromático, para começar o dia ou para uma pausa a meio da tarde.</p>
+            <!-- TODO (photo): replace assets/photos/aroma.jpg with a real photo (same name) -->
+            <figure class="chapter__photo reveal">
+              <img src="assets/photos/aroma.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="Chávena de café acabado de tirar (fotografia provisória)" data-i18n-attr="alt:aroma.alt">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter--left" id="pastelaria" aria-labelledby="pastel-title">
+        <div class="container chapter__inner">
+          <div class="chapter__text">
+            <p class="kicker reveal" data-i18n="pastel.num">02 / O Pastel de Nata</p>
+            <h2 class="display reveal" id="pastel-title" data-i18n="pastel.title">Pastel de nata<br>e coisas <em>caseiras</em>.</h2>
+            <p class="lead reveal" data-i18n="pastel.text">Uma pastelaria de bairro onde o pastel de nata é motivo de visita, ao lado de doces e salgados feitos em casa.</p>
+            <!-- TODO (photo): replace assets/photos/pastel-de-nata.jpg with a real photo (same name) -->
+            <figure class="chapter__photo reveal">
+              <img src="assets/photos/pastel-de-nata.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="Pastéis de nata no balcão (fotografia provisória)" data-i18n-attr="alt:pastel.alt">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter--right" id="casa" aria-labelledby="casa-title">
+        <div class="container chapter__inner">
+          <div class="chapter__text">
+            <p class="kicker reveal" data-i18n="casa.num">03 / Como em Casa</p>
+            <h2 class="display reveal" id="casa-title" data-i18n="casa.title">Entra-se cliente,<br>sai-se <em>da família</em>.</h2>
+            <p class="lead reveal" data-i18n="casa.text">Um ambiente familiar e acolhedor, numa zona calma de Parede, com um dono muito simpático. E com estacionamento por perto.</p>
+            <!-- TODO (photo): replace assets/photos/casa.jpg with a real photo (same name) -->
+            <figure class="chapter__photo reveal">
+              <img src="assets/photos/casa.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="Interior acolhedor do café (fotografia provisória)" data-i18n-attr="alt:casa.alt">
+            </figure>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- STATS -->
+    <section class="stats section" id="numeros" aria-labelledby="stats-title">
+      <div class="container">
+        <p class="kicker reveal" data-i18n="stats.num">04 / Números</p>
+        <h2 class="display display--md reveal" id="stats-title" data-i18n="stats.title">Os números falam <em>por nós</em>.</h2>
+        <dl class="stats__grid">
+          <div class="stat reveal">
+            <dt class="stat__label"><span data-i18n="stats.google">Google</span></dt>
+            <dd class="stat__value"><span class="count" data-to="5" data-decimals="1">5.0</span><span class="stat__unit">★</span></dd>
+          </div>
+          <div class="stat reveal">
+            <dt class="stat__label"><span data-i18n="stats.reviews">avaliações no Google</span></dt>
+            <dd class="stat__value"><span class="count" data-to="37">37</span></dd>
+          </div>
+          <div class="stat reveal">
+            <dt class="stat__label"><span data-i18n="stats.trip">Tripadvisor</span></dt>
+            <dd class="stat__value"><span class="count" data-to="5" data-decimals="1">5.0</span><span class="stat__unit">★</span></dd>
+          </div>
+          <div class="stat reveal">
+            <dt class="stat__label"><span data-i18n="stats.price">por pessoa</span></dt>
+            <dd class="stat__value"><span>1–</span><span class="count" data-to="5" data-from="1">5</span><span class="stat__unit">€</span></dd>
+          </div>
+        </dl>
+        <div class="stats__links reveal">
+          <p class="muted" data-i18n="stats.note">Avaliações reais, escritas pelos nossos clientes. Leia-as diretamente na fonte.</p>
+          <div class="btn-row">
+            <a class="btn btn--ghost" data-link="googleMaps" href="https://www.google.com/maps/search/?api=1&amp;query=Coffee%20Spot%20by%20Chefe%2C%20Parede" target="_blank" rel="noopener"><span data-i18n="stats.readGoogle">Ler avaliações no Google</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="https://www.tripadvisor.pt/Restaurant_Review-g1426241-d32969044-Reviews-Coffee_Spot_By_Chefe-Parede_Lisbon_District_Central_Portugal.html" target="_blank" rel="noopener"><span data-i18n="stats.readTrip">Ler avaliações no Tripadvisor</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU (rendered from js/data.js) -->
+    <section class="menu section" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <p class="kicker reveal" data-i18n="menuSec.num">05 / Menu</p>
+        <h2 class="display display--md reveal" id="menu-title" data-i18n="menuSec.title">Pequenos <em>prazeres</em>.</h2>
+        <p class="muted reveal" data-i18n="menuSec.note">Alguns destaques. Pergunte ao balcão pelo que há hoje.</p>
+        <ul class="menu__grid" id="menu-grid"></ul>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit section" id="visitar" aria-labelledby="visit-title">
+      <div class="container visit__grid">
+        <div class="visit__info">
+          <p class="kicker reveal" data-i18n="visit.num">06 / Visitar</p>
+          <h2 class="display display--md reveal" id="visit-title" data-i18n="visit.title">Venha <em>visitar-nos</em>.</h2>
+
+          <div class="visit__block reveal">
+            <h3 data-i18n="visit.address">Morada</h3>
+            <address>Rua Professor Henrique Barrilaro Ruas n.º 118, Loja B<br>2775-390 Parede, Portugal</address>
+          </div>
+          <div class="visit__block reveal">
+            <h3 data-i18n="visit.hours">Horário</h3>
+            <div id="hours"><p data-i18n="visit.closes">Fecha às 18:00</p></div>
+          </div>
+          <div class="visit__block reveal">
+            <h3 data-i18n="visit.parking">Estacionamento</h3>
+            <p data-i18n="visit.parkingText">Zona calma, com estacionamento disponível.</p>
+          </div>
+          <div class="visit__block reveal">
+            <h3 data-i18n="visit.follow">Siga-nos</h3>
+            <p><a class="link" href="https://www.facebook.com/p/Coffee-Spot-by-Chefe-61571815149404/" target="_blank" rel="noopener">Facebook ↗</a></p>
+          </div>
+          <a class="btn btn--solid reveal" data-link="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Coffee%20Spot%20by%20Chefe%2C%20Rua%20Professor%20Henrique%20Barrilaro%20Ruas%20118%2C%202775-390%20Parede" target="_blank" rel="noopener"><span data-i18n="visit.directions">Como chegar</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="visit__map reveal">
+          <iframe
+            title="Mapa: Coffee Spot by Chefe em Parede" data-i18n-attr="title:visit.mapTitle"
+            src="https://www.google.com/maps?q=Rua%20Professor%20Henrique%20Barrilaro%20Ruas%20118%2C%202775-390%20Parede%2C%20Portugal&amp;z=16&amp;output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="cta" aria-labelledby="cta-title">
+      <div class="container cta__inner">
+        <h2 class="display cta__title reveal" id="cta-title" data-i18n="cta.title">Pronto para<br>um <em>café</em>?</h2>
+        <p class="lead reveal" data-i18n="cta.sub">Estamos à sua espera em Parede.</p>
+        <a class="btn btn--solid btn--lg reveal" data-link="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Coffee%20Spot%20by%20Chefe%2C%20Rua%20Professor%20Henrique%20Barrilaro%20Ruas%20118%2C%202775-390%20Parede" target="_blank" rel="noopener"><span data-i18n="cta.btn">Como chegar</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="footer__name">Coffee Spot <em>by Chefe</em></p>
+        <p class="muted">Rua Professor Henrique Barrilaro Ruas n.º 118, Loja B, 2775-390 Parede</p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="https://www.facebook.com/p/Coffee-Spot-by-Chefe-61571815149404/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.tripadvisor.pt/Restaurant_Review-g1426241-d32969044-Reviews-Coffee_Spot_By_Chefe-Parede_Lisbon_District_Central_Portugal.html" target="_blank" rel="noopener">Tripadvisor</a></li>
+        <li><a data-link="googleMaps" href="https://www.google.com/maps/search/?api=1&amp;query=Coffee%20Spot%20by%20Chefe%2C%20Parede" target="_blank" rel="noopener">Google Maps</a></li>
+        <li><a href="#inicio" data-i18n="footer.top">Voltar ao topo</a></li>
+      </ul>
+      <p class="footer__copy muted">© <span id="year">2026</span> Coffee Spot by Chefe. <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+    </div>
+  </footer>
+
+  <!-- Libraries (CDN, no build step) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
