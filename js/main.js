@@ -3,8 +3,8 @@
    Loader · Lenis smooth scroll · GSAP ScrollTrigger story · counters ·
    fullscreen menu · PT/EN · menu + hours rendering
    ===================================================================== */
-import { applyLang, getInitialLang, t } from './i18n.js';
-import { MENU, HOURS, BUSINESS } from './data.js';
+import { applyLang, getInitialLang, t } from './i18n.js?v=3';
+import { MENU, HOURS, BUSINESS } from './data.js?v=3';
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -114,7 +114,7 @@ function webglAvailable() {
 const scenePromise = (async () => {
   if (!webglAvailable()) { root.classList.add('no-webgl'); return null; }
   try {
-    const mod = await import('./scene.js');
+    const mod = await import('./scene.js?v=3');
     const scene = mod.createScene($('#scene'), { mobile, reducedMotion: reduced });
     return { mod, scene };
   } catch (err) {
