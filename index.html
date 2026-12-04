@@ -166,49 +166,34 @@
     </section>
 
     <!-- STORY -->
+    <!-- Pinned cinematic story: the 3D camera flies between chapters while the
+         text panels cross-fade (driven by GSAP in main.js). Anchors mark where
+         each chapter sits in the scroll so the menu links land on it. -->
     <div class="story" id="story">
-      <section class="chapter chapter--right" id="aroma" aria-labelledby="aroma-title">
-        <div class="container chapter__inner">
-          <div class="chapter__text">
-            <p class="kicker reveal" data-i18n="aroma.num">01 / O Aroma</p>
-            <h2 class="display reveal" id="aroma-title" data-i18n="aroma.title">Sente-se<br>antes de se <em>provar</em>.</h2>
-            <p class="lead reveal" data-i18n="aroma.text">É o que mais se ouve de quem nos visita: o aroma. Um café intenso e muito aromático, para começar o dia ou para uma pausa a meio da tarde.</p>
-            <!-- TODO (photo): replace assets/photos/aroma.jpg with a real photo (same name) -->
-            <figure class="chapter__photo reveal">
-              <img src="assets/photos/aroma.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="Chávena de café acabado de tirar (fotografia provisória)" data-i18n-attr="alt:aroma.alt">
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="chapter chapter--left" id="pastelaria" aria-labelledby="pastel-title">
-        <div class="container chapter__inner">
-          <div class="chapter__text">
-            <p class="kicker reveal" data-i18n="pastel.num">02 / O Pastel de Nata</p>
-            <h2 class="display reveal" id="pastel-title" data-i18n="pastel.title">Pastel de nata<br>e coisas <em>caseiras</em>.</h2>
-            <p class="lead reveal" data-i18n="pastel.text">Uma pastelaria de bairro onde o pastel de nata é motivo de visita, ao lado de doces e salgados feitos em casa.</p>
-            <!-- TODO (photo): replace assets/photos/pastel-de-nata.jpg with a real photo (same name) -->
-            <figure class="chapter__photo reveal">
-              <img src="assets/photos/pastel-de-nata.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="Pastéis de nata no balcão (fotografia provisória)" data-i18n-attr="alt:pastel.alt">
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="chapter chapter--right" id="casa" aria-labelledby="casa-title">
-        <div class="container chapter__inner">
-          <div class="chapter__text">
-            <p class="kicker reveal" data-i18n="casa.num">03 / Como em Casa</p>
-            <h2 class="display reveal" id="casa-title" data-i18n="casa.title">Entra-se cliente,<br>sai-se <em>da família</em>.</h2>
-            <p class="lead reveal" data-i18n="casa.text">Um ambiente familiar e acolhedor, numa zona calma de Parede, com um dono muito simpático. E com estacionamento por perto.</p>
-            <!-- TODO (photo): replace assets/photos/casa.jpg with a real photo (same name) -->
-            <figure class="chapter__photo reveal">
-              <img src="assets/photos/casa.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="Interior acolhedor do café (fotografia provisória)" data-i18n-attr="alt:casa.alt">
-            </figure>
-          </div>
-        </div>
-      </section>
+      <span class="story__anchor" id="aroma" style="--at:33"></span>
+      <span class="story__anchor" id="pastelaria" style="--at:217"></span>
+      <span class="story__anchor" id="casa" style="--at:400"></span>
+      <div class="story__pin">
+        <section class="panel" aria-labelledby="aroma-title">
+          <p class="kicker" data-i18n="aroma.num">01 / O Aroma</p>
+          <h2 class="display" id="aroma-title" data-i18n="aroma.title">Sente-se<br>antes de se <em>provar</em>.</h2>
+          <p class="lead" data-i18n="aroma.text">É o que mais se ouve de quem nos visita: o aroma. Um café intenso e muito aromático, para começar o dia ou para uma pausa a meio da tarde.</p>
+        </section>
+        <section class="panel" aria-labelledby="pastel-title">
+          <p class="kicker" data-i18n="pastel.num">02 / O Pastel de Nata</p>
+          <h2 class="display" id="pastel-title" data-i18n="pastel.title">Pastel de nata<br>e coisas <em>caseiras</em>.</h2>
+          <p class="lead" data-i18n="pastel.text">Uma pastelaria de bairro onde o pastel de nata é motivo de visita, ao lado de doces e salgados feitos em casa.</p>
+        </section>
+        <section class="panel" aria-labelledby="casa-title">
+          <p class="kicker" data-i18n="casa.num">03 / Como em Casa</p>
+          <h2 class="display" id="casa-title" data-i18n="casa.title">Entra-se cliente,<br>sai-se <em>da família</em>.</h2>
+          <p class="lead" data-i18n="casa.text">Um ambiente familiar e acolhedor, numa zona calma de Parede, com um dono muito simpático. E com estacionamento por perto.</p>
+        </section>
+        <div class="story__progress" aria-hidden="true"><i></i></div>
+      </div>
     </div>
+    <!-- TODO (photos): when real photos exist, add them to assets/photos and ask for a photo strip section here. -->
+
 
     <!-- STATS -->
     <section class="stats section" id="numeros" aria-labelledby="stats-title">

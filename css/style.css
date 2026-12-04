@@ -289,16 +289,27 @@ main, .footer { position: relative; z-index: 1; }
 /* =====================================================================
    STORY CHAPTERS
    ===================================================================== */
-.chapter { position: relative; min-height: 130vh; display: flex; align-items: center; padding: 20vh 0; }
-.chapter__inner { display: flex; }
-.chapter--right .chapter__inner { justify-content: flex-end; }
-.chapter__text { width: min(100%, 520px); }
-.chapter .display { font-size: clamp(2.8rem, 1.4rem + 4.2vw, 6.25rem); }
-.chapter__photo {
-  margin: 0; width: min(100%, 220px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px;
-  border: 1px solid var(--crema-faint); box-shadow: 0 30px 80px -20px rgba(0,0,0,.8);
+/* Without motion: panels simply stack in the flow */
+.story { position: relative; }
+.story__anchor { position: absolute; left: 0; top: calc(var(--at) * 1vh); width: 1px; height: 1px; }
+.panel { position: relative; padding: 18vh var(--pad); max-width: calc(560px + 2 * var(--pad)); }
+.panel .display { font-size: clamp(2.8rem, 1.6rem + 3.6vw, 5.75rem); }
+.panel .lead { color: rgba(232,213,181,.86); }
+.story__progress { display: none; }
+
+/* With motion: one pinned full-screen stage, panels cross-fade over the 3D */
+.js-motion .story { height: 550vh; }
+.js-motion .story__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.js-motion .panel {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  padding: 0 var(--pad); opacity: 0; visibility: hidden;
+  text-shadow: 0 2px 30px rgba(0,0,0,.6);
 }
-.chapter__photo img { width: 100%; height: 100%; object-fit: cover; }
+.js-motion .story__progress {
+  display: block; position: absolute; left: var(--pad); bottom: 2.5rem;
+  width: 120px; height: 1px; background: var(--crema-faint); overflow: hidden;
+}
+.story__progress i { position: absolute; inset: 0; background: var(--caramel-hi); transform-origin: left; transform: scaleX(0); }
 
 /* =====================================================================
    SECTIONS (stats / menu / visit)
@@ -412,15 +423,16 @@ main, .footer { position: relative; z-index: 1; }
   .hero__title { max-width: none; }
   .hero__sub { max-width: 30ch; }
 
-  .chapter { min-height: 120vh; align-items: flex-end; padding: 40vh 0 12vh; }
-  .chapter--right .chapter__inner { justify-content: flex-start; }
-  .chapter__text {
-    padding: 1.75rem 1.4rem; border-radius: 18px;
-    background: linear-gradient(180deg, rgba(11,8,6,.78), rgba(11,8,6,.92));
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--crema-faint);
+  /* Phone: cup sits in the top half, text in the bottom half over a soft scrim */
+  .js-motion .story__pin::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,.72) 45%, rgba(0,0,0,.9));
   }
-  .chapter__photo { width: 100%; aspect-ratio: 21 / 9; }
+  .js-motion .panel { top: auto; bottom: 4.5rem; transform: none; z-index: 1; }
+  .js-motion .story__progress { bottom: 2rem; z-index: 1; }
+  .panel .display { font-size: clamp(2.5rem, 10vw, 3.6rem); }
+  .panel .lead { font-size: 1rem; margin-bottom: 0; }
+  .stat:nth-child(3) { padding-left: 0; }
   .display { font-size: clamp(2.7rem, 11vw, 4.5rem); }
   .display--md { font-size: clamp(2.4rem, 10vw, 3.8rem); }
   .stat { padding: 1.75rem 1rem 1.75rem 0; }

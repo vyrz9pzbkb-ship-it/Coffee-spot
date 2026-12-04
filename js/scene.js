@@ -6,6 +6,7 @@
    ===================================================================== */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
 
 /* Camera keyframes.
    c* = camera position, t* = look-at target.
@@ -14,11 +15,15 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
    lift  = vertical view offset on portrait screens (fraction of height):
            positive moves the cup up, leaving room for text below. */
 export const KEYS = {
-  hero:  { cx: 0.0,  cy: 1.9, cz: 5.4, tx: 0.0,  ty: 0.5,  tz: 0.0, shift: -0.2,  lift: 0.26,  beans: 0,   nata: 0, warm: 1.0,  spin: 0 },
-  aroma: { cx: 0.4,  cy: 3.9, cz: 2.9, tx: 0.0,  ty: 0.7,  tz: 0.0, shift: 0.24,  lift: 0.22,  beans: 1,   nata: 0, warm: 1.1,  spin: 0.6 },
-  nata:  { cx: 3.9,  cy: 2.1, cz: 3.9, tx: 0.75, ty: 0.35, tz: 0.3, shift: -0.18, lift: 0.22,  beans: 0.4, nata: 1, warm: 1.15, spin: 1.2 },
-  casa:  { cx: -3.8, cy: 1.6, cz: 5.0, tx: 0.3,  ty: 0.45, tz: 0.0, shift: 0.22,  lift: 0.22,  beans: 0.7, nata: 1, warm: 1.35, spin: 1.8 },
-  cta:   { cx: 0.0,  cy: 3.4, cz: 6.6, tx: 0.2,  ty: 2.15, tz: 0.0, shift: 0.0,   lift: -0.04, beans: 1,   nata: 1, warm: 1.25, spin: 2.6 },
+  // Wide "showroom" shot: small cup on a mirror floor in front of the glowing horizon
+  hero:  { cx: 0.0,  cy: 1.05, cz: 7.8, tx: 0.0,  ty: 0.6,  tz: 0.0, shift: -0.17, lift: 0.12,  nata: 0, warm: 1.0,  spin: 0,   glow: 1.0 },
+  // Looking down into the crema
+  aroma: { cx: 0.35, cy: 3.5,  cz: 2.5, tx: 0.0,  ty: 0.8,  tz: 0.0, shift: -0.2,  lift: 0.2,   nata: 0, warm: 1.1,  spin: 0.5, glow: 0.8 },
+  // Low side angle, the pastel de nata joins the cup
+  nata:  { cx: 3.3,  cy: 0.95, cz: 3.6, tx: 0.8,  ty: 0.4,  tz: 0.3, shift: -0.18, lift: 0.2,   nata: 1, warm: 1.2,  spin: 1.1, glow: 1.15 },
+  // Slow wide orbit
+  casa:  { cx: -4.6, cy: 2.2,  cz: 5.8, tx: 0.4,  ty: 0.5,  tz: 0.1, shift: -0.15, lift: 0.18,  nata: 1, warm: 1.3,  spin: 1.7, glow: 1.3 },
+  cta:   { cx: 0.0,  cy: 1.3,  cz: 9.0, tx: 0.4,  ty: 1.3,  tz: 0.0, shift: 0.0,   lift: -0.02, nata: 1, warm: 1.25, spin: 2.4, glow: 1.4 },
 };
 
 const GLSL_NOISE = /* glsl */`
@@ -178,47 +183,37 @@ function buildSteam(count, pixelRatio) {
   return new THREE.Points(geo, mat);
 }
 
-/* ---------- Coffee beans ---------- */
-function beanGeometry() {
-  const g = new THREE.SphereGeometry(0.1, 24, 16);
-  const pos = g.attributes.position;
-  const v = new THREE.Vector3();
-  for (let i = 0; i < pos.count; i++) {
-    v.fromBufferAttribute(pos, i);
-    const nx = v.x / 0.1;
-    if (v.z > 0) {
-      const groove = Math.exp(-(nx * nx) / 0.015);
-      v.z *= 1 - 0.55 * groove;
-    }
-    pos.setXYZ(i, v.x, v.y * 1.35, v.z * 0.75);
-  }
-  g.computeVertexNormals();
-  return g;
-}
-
-function buildBeans(count) {
-  const group = new THREE.Group();
-  const geo = beanGeometry();
-  const mat = new THREE.MeshStandardMaterial({ color: '#3d2312', roughness: 0.38, metalness: 0.05, envMapIntensity: 0.8 });
-  const beans = [];
-  for (let i = 0; i < count; i++) {
-    const m = new THREE.Mesh(geo, mat);
-    const a = (i / count) * Math.PI * 2 + Math.random() * 0.4;
-    const r = 1.5 + Math.random() * 1.1;
-    m.userData = {
-      a, r,
-      y: -0.1 + Math.random() * 1.9,
-      speed: 0.05 + Math.random() * 0.08,
-      rx: Math.random() * 2, ry: Math.random() * 2,
-      bob: Math.random() * Math.PI * 2,
-      s: 0.8 + Math.random() * 0.5,
-    };
-    m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
-    beans.push(m);
-    group.add(m);
-  }
-  group.userData.beans = beans;
-  return group;
+/* ---------- Studio backdrop: a curved wall with a glowing warm horizon ---------- */
+function buildBackdrop() {
+  const geo = new THREE.CylinderGeometry(11, 11, 10, 96, 1, true);
+  const mat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: { uGlow: { value: 1 }, uTime: { value: 0 } },
+    vertexShader: /* glsl */`
+      varying vec2 vUv;
+      void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: /* glsl */`
+      uniform float uGlow, uTime; varying vec2 vUv;
+      void main(){
+        // wall spans y = -1 .. 9; horizon sits around y = 1.1
+        float y = vUv.y*10. - 1.;
+        float d = y - 1.1;
+        float core = exp(-d*d*9.);                    // thin bright line
+        float band = exp(-d*d*.9) * smoothstep(-1.2, .4, d); // wide warm glow, mostly above the line
+        float above = exp(-max(d,0.)*.55) * step(0., d) * .35;
+        // soft vertical "light panels" so the orbit has something to read
+        float panels = .75 + .25*sin(vUv.x*6.2831*3. + .6);
+        vec3 amber = vec3(.86,.42,.12);
+        vec3 cream = vec3(1.,.86,.62);
+        vec3 col = amber*band*1.1*panels + cream*core*1.4 + amber*above*.5*panels;
+        col *= uGlow;
+        gl_FragColor = vec4(col, 1.);
+      }`,
+  });
+  const m = new THREE.Mesh(geo, mat);
+  m.position.y = 4;
+  return m;
 }
 
 /* ---------- Pastel de nata ---------- */
@@ -323,7 +318,7 @@ export function createScene(canvas, { mobile = false, reducedMotion = false } = 
     new THREE.MeshBasicMaterial({ map: radialTexture('rgba(0,0,0,0.75)', 'rgba(0,0,0,0)'), transparent: true, depthWrite: false })
   );
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = -0.005;
+  shadow.position.y = 0.001;
   world.add(shadow);
 
   const nata = buildNata();
@@ -331,11 +326,28 @@ export function createScene(canvas, { mobile = false, reducedMotion = false } = 
   nata.rotation.y = 0.4;
   const nataShadow = shadow.clone();
   nataShadow.scale.setScalar(0.32);
-  nataShadow.position.set(1.55, -0.004, 0.55);
+  nataShadow.position.set(1.55, 0.001, 0.55);
   world.add(nata, nataShadow);
 
-  const beans = buildBeans(mobile ? 9 : 18);
-  world.add(beans);
+  // Mirror floor (the Porsche-showroom look) + darkening vignette on top of it
+  const floor = new Reflector(new THREE.CircleGeometry(12, 64), {
+    textureWidth: Math.round(window.innerWidth * pr * (mobile ? 0.5 : 0.8)),
+    textureHeight: Math.round(window.innerHeight * pr * (mobile ? 0.5 : 0.8)),
+    color: 0x8a8a8a,
+  });
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.002;
+  scene.add(floor);
+  const floorDim = new THREE.Mesh(
+    new THREE.CircleGeometry(12, 64),
+    new THREE.MeshBasicMaterial({ map: radialTexture('rgba(0,0,0,0.45)', 'rgba(0,0,0,1)', 512), transparent: true, depthWrite: false })
+  );
+  floorDim.rotation.x = -Math.PI / 2;
+  floorDim.position.y = -0.001;
+  scene.add(floorDim);
+
+  const backdrop = buildBackdrop();
+  scene.add(backdrop);
 
   /* ---------- state driven by GSAP ---------- */
   const state = { ...KEYS.hero };
@@ -379,16 +391,7 @@ export function createScene(canvas, { mobile = false, reducedMotion = false } = 
 
     world.rotation.y = state.spin * 0.35;
 
-    const bs = state.beans;
-    beans.visible = bs > 0.01;
-    beans.userData.beans.forEach((b) => {
-      const u = b.userData;
-      const a = u.a + time * u.speed;
-      b.position.set(Math.cos(a) * u.r, u.y + Math.sin(time * 0.6 + u.bob) * 0.08, Math.sin(a) * u.r);
-      b.rotation.x = u.rx + time * 0.2;
-      b.rotation.y = u.ry + time * 0.15;
-      b.scale.setScalar(u.s * bs);
-    });
+    backdrop.material.uniforms.uGlow.value = state.glow;
 
     nata.visible = nataShadow.visible = state.nata > 0.01;
     nata.scale.setScalar(Math.max(state.nata, 0.0001));

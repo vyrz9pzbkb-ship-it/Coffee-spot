@@ -223,14 +223,6 @@ function initReveals() {
     opacity: 0, ease: 'none',
     scrollTrigger: { trigger: '#inicio', start: 'top top', end: '20% top', scrub: true },
   });
-
-  // Photos: subtle inner parallax
-  $$('.chapter__photo img').forEach((img) => {
-    gsap.fromTo(img, { yPercent: -6, scale: 1.12 }, {
-      yPercent: 6, ease: 'none',
-      scrollTrigger: { trigger: img.closest('.chapter'), start: 'top bottom', end: 'bottom top', scrub: true },
-    });
-  });
 }
 
 function initCounters() {
@@ -251,32 +243,33 @@ function initCounters() {
 
 function initStory(ctx) {
   const stage = $('#stage');
+  const panels = $$('.story .panel');
   const glowAt = (gx, gy) => ({ '--gx': gx, '--gy': gy });
+  const st = ctx ? ctx.scene.state : null;
+  const KEYS = ctx ? ctx.mod.KEYS : null;
 
-  if (!ctx) {
-    // No WebGL: just move the warm glow around
-    gsap.timeline({ scrollTrigger: { trigger: '#inicio', start: 'top top', endTrigger: '#casa', end: 'center center', scrub: 1 } })
-      .to(stage, glowAt('32%', '45%')).to(stage, glowAt('68%', '50%')).to(stage, glowAt('32%', '55%'));
-    return;
-  }
-
-  const { mod, scene } = ctx;
-  const { KEYS } = mod;
-  const st = scene.state;
-
+  /* One scrubbed timeline from the top of the hero to the end of the pinned story.
+     Units: move (1) → hold (1.2) per chapter. Each panel fades in as the camera
+     arrives and out just before it leaves, like the Porsche showroom. */
   const tl = gsap.timeline({
-    defaults: { ease: 'power1.inOut' },
-    scrollTrigger: { trigger: '#inicio', start: 'top top', endTrigger: '#casa', end: 'center center', scrub: 1.2 },
+    defaults: { ease: 'power2.inOut' },
+    scrollTrigger: { trigger: '#inicio', start: 'top top', endTrigger: '#story', end: 'bottom bottom', scrub: 1.4 },
   });
-  tl.to(st, { ...KEYS.aroma, duration: 1.3 }, 0)
-    .to(stage, { ...glowAt('32%', '40%'), duration: 1.3 }, 0)
-    .to(st, { ...KEYS.nata, duration: 1 }, 1.3)
-    .to(stage, { ...glowAt('70%', '55%'), duration: 1 }, 1.3)
-    .to(st, { ...KEYS.casa, duration: 1 }, 2.3)
-    .to(stage, { ...glowAt('30%', '55%'), duration: 1 }, 2.3);
+  const chapters = [KEYS?.aroma, KEYS?.nata, KEYS?.casa];
+  const glows = [['30%', '42%'], ['68%', '55%'], ['35%', '55%']];
+  let t = 0;
+  chapters.forEach((key, i) => {
+    if (st) tl.to(st, { ...key, duration: 1 }, t);
+    tl.to(stage, { ...glowAt(...glows[i]), duration: 1 }, t);
+    const holdStart = t + 1, holdEnd = holdStart + 1.2;
+    tl.fromTo(panels[i], { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, holdStart - 0.25);
+    tl.to(panels[i], { autoAlpha: 0, y: -40, duration: 0.35, ease: 'power2.in' }, holdEnd - 0.35);
+    t = holdEnd;
+  });
+  tl.to('.story__progress i', { scaleX: 1, ease: 'none', duration: t }, 0);
 
   // Fade the 3D stage out for the content sections, back in for the CTA
-  const syncActive = () => scene.setActive(parseFloat(gsap.getProperty(stage, 'opacity')) > 0.01);
+  const syncActive = () => ctx && ctx.scene.setActive(parseFloat(gsap.getProperty(stage, 'opacity')) > 0.01);
   gsap.fromTo(stage, { autoAlpha: 1 }, {
     autoAlpha: 0, ease: 'none', immediateRender: false, onUpdate: syncActive,
     scrollTrigger: { trigger: '#numeros', start: 'top 85%', end: 'top 15%', scrub: true },
@@ -285,14 +278,12 @@ function initStory(ctx) {
     autoAlpha: 1, ease: 'none', immediateRender: false, onUpdate: syncActive,
     scrollTrigger: { trigger: '#cta', start: 'top 70%', end: 'top top', scrub: true },
   });
-  gsap.fromTo(st, { ...KEYS.casa }, {
-    ...KEYS.cta, ease: 'power1.out', immediateRender: false,
-    scrollTrigger: { trigger: '#cta', start: 'top bottom', end: 'bottom bottom', scrub: 1.2 },
-  });
-  gsap.fromTo(stage, glowAt('30%', '55%'), {
-    ...glowAt('50%', '80%'), immediateRender: false,
-    scrollTrigger: { trigger: '#cta', start: 'top bottom', end: 'bottom bottom', scrub: true },
-  });
+  if (st) {
+    gsap.fromTo(st, { ...KEYS.casa }, {
+      ...KEYS.cta, ease: 'power1.out', immediateRender: false,
+      scrollTrigger: { trigger: '#cta', start: 'top bottom', end: 'bottom bottom', scrub: 1.2 },
+    });
+  }
 }
 
 /* ---------------------------------------------------------------------
