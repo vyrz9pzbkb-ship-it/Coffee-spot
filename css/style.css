@@ -266,6 +266,13 @@ main:focus { outline: none; }
   transition: opacity .6s;
 }
 .no-webgl .stage canvas { display: none; }
+/* Desktop: darken the left side so text always reads over the bright horizon */
+@media (min-width: 721px) {
+  .stage::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.5) 30%, rgba(0,0,0,0) 52%);
+  }
+}
 
 main, .footer { position: relative; z-index: 1; }
 

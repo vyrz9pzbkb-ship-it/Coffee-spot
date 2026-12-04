@@ -18,9 +18,9 @@ export const KEYS = {
   // Wide "showroom" shot: small cup on a mirror floor in front of the glowing horizon
   hero:  { cx: 0.0,  cy: 1.05, cz: 7.8, tx: 0.0,  ty: 0.6,  tz: 0.0, shift: -0.17, lift: 0.12,  nata: 0, warm: 1.0,  spin: 0,   glow: 1.0 },
   // Looking down into the crema
-  aroma: { cx: 0.35, cy: 3.5,  cz: 2.5, tx: 0.0,  ty: 0.8,  tz: 0.0, shift: -0.2,  lift: 0.2,   nata: 0, warm: 1.1,  spin: 0.5, glow: 0.8 },
+  aroma: { cx: 0.35, cy: 3.6,  cz: 2.7, tx: 0.0,  ty: 0.8,  tz: 0.0, shift: -0.24,  lift: 0.2,   nata: 0, warm: 1.1,  spin: 0.5, glow: 0.8 },
   // Low side angle, the pastel de nata joins the cup
-  nata:  { cx: 3.3,  cy: 0.95, cz: 3.6, tx: 0.8,  ty: 0.4,  tz: 0.3, shift: -0.18, lift: 0.2,   nata: 1, warm: 1.2,  spin: 1.1, glow: 1.15 },
+  nata:  { cx: 3.9,  cy: 1.35, cz: 5.2, tx: 0.9,  ty: 0.35, tz: 0.4, shift: -0.2, lift: 0.2,   nata: 1, warm: 1.2,  spin: 1.1, glow: 1.15 },
   // Slow wide orbit
   casa:  { cx: -4.6, cy: 2.2,  cz: 5.8, tx: 0.4,  ty: 0.5,  tz: 0.1, shift: -0.15, lift: 0.18,  nata: 1, warm: 1.3,  spin: 1.7, glow: 1.3 },
   cta:   { cx: 0.0,  cy: 1.3,  cz: 9.0, tx: 0.4,  ty: 1.3,  tz: 0.0, shift: 0.0,   lift: -0.02, nata: 1, warm: 1.25, spin: 2.4, glow: 1.4 },
@@ -206,7 +206,7 @@ function buildBackdrop() {
         float panels = .75 + .25*sin(vUv.x*6.2831*3. + .6);
         vec3 amber = vec3(.86,.42,.12);
         vec3 cream = vec3(1.,.86,.62);
-        vec3 col = amber*band*1.1*panels + cream*core*1.4 + amber*above*.5*panels;
+        vec3 col = amber*band*.62*panels + cream*core*.6 + amber*above*.35*panels;
         col *= uGlow;
         gl_FragColor = vec4(col, 1.);
       }`,
